@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+build/
+.DS_Store
+.env
+*.key
+*.pem
+
+# Dữ liệu và model lớn: quản lý bằng DVC, không commit vào Git
+datasets/*
+!datasets/README.md
+data/
+runs/
+mlruns/
+wandb/
+*.bag
+*.db3
+*.mcap
+*.pt
+*.pth
+*.onnx
+*.engine
