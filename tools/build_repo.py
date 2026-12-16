@@ -173,9 +173,10 @@ def build_module(root, lines, num):
     prune(mdir / "lessons", keep)
     prune(mdir / "labs", keep)
 
-    write(mdir / "implementations" / "README.md",
-          f"# {mid} — Mã nguồn\n\nMỗi lab một thư mục `lab-{num:02d}-yy/` (mã nền và test); "
-          "lời giải tham khảo để trong `reference/`.", keep_handwritten=False)
+    impl = mdir / "implementations" / "README.md"
+    if not impl.exists():
+        write(impl, f"# {mid} — Mã nguồn\n\nMỗi lab một thư mục `lab-{num:02d}-yy/` (mã nền và test); "
+                    "lời giải tham khảo để trong `reference/`.")
 
     write(mdir / "README.md", "\n".join([
         NOTE, "", f"# {mid} — {title}", "",

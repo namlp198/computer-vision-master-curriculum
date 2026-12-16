@@ -6,21 +6,21 @@
 
 | Bài | Chủ đề | Trạng thái |
 |---|---|---|
-| [1.1](lessons/1.1-linear-algebra.md) | Linear Algebra | khung |
-| [1.2](lessons/1.2-calculus-optimization-va-robust-estimation.md) | Calculus, Optimization và Robust Estimation | khung |
-| [1.3](lessons/1.3-probability-va-statistics.md) | Probability và Statistics | khung |
-| [1.4](lessons/1.4-geometry.md) | Geometry | khung |
-| [1.5](lessons/1.5-3d-rotation-va-pose.md) | 3D Rotation và Pose | khung |
+| [1.1](lessons/1.1-linear-algebra.md) | Linear Algebra | đã viết |
+| [1.2](lessons/1.2-calculus-optimization-va-robust-estimation.md) | Calculus, Optimization và Robust Estimation | đã viết |
+| [1.3](lessons/1.3-probability-va-statistics.md) | Probability và Statistics | đã viết |
+| [1.4](lessons/1.4-geometry.md) | Geometry | đã viết |
+| [1.5](lessons/1.5-3d-rotation-va-pose.md) | 3D Rotation và Pose | đã viết |
 
 ## Lab
 
 | Lab | Đề bài | Trạng thái |
 |---|---|---|
-| [LAB-01-01](labs/LAB-01-01.md) | Viết thư viện chuyển đổi tọa độ 2D/3D và biểu diễn rotation (NumPy + Eigen/Sophus). | khung |
-| [LAB-01-02](labs/LAB-01-02.md) | Cài đặt phép biến đổi rigid-body, compose/inverse SE(3). | khung |
-| [LAB-01-03](labs/LAB-01-03.md) | Tự giải least-squares tuyến tính và Levenberg–Marquardt cho bài toán fitting có nhiễu. | khung |
-| [LAB-01-04](labs/LAB-01-04.md) | Cài RANSAC fitting đường thẳng/mặt phẳng; so sánh với least-squares khi có 30% outlier. | khung |
-| [LAB-01-05](labs/LAB-01-05.md) | Mô phỏng camera projection từ điểm 3D sang ảnh 2D. | khung |
+| [LAB-01-01](labs/LAB-01-01.md) | Viết thư viện chuyển đổi tọa độ 2D/3D và biểu diễn rotation (NumPy + Eigen/Sophus). | đã viết |
+| [LAB-01-02](labs/LAB-01-02.md) | Cài đặt phép biến đổi rigid-body, compose/inverse SE(3). | đã viết |
+| [LAB-01-03](labs/LAB-01-03.md) | Tự giải least-squares tuyến tính và Levenberg–Marquardt cho bài toán fitting có nhiễu. | đã viết |
+| [LAB-01-04](labs/LAB-01-04.md) | Cài RANSAC fitting đường thẳng/mặt phẳng; so sánh với least-squares khi có 30% outlier. | đã viết |
+| [LAB-01-05](labs/LAB-01-05.md) | Mô phỏng camera projection từ điểm 3D sang ảnh 2D. | đã viết |
 
 ## Đề cương (trích giáo trình)
 

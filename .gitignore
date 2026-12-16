@@ -4,6 +4,8 @@ __pycache__/
 .ruff_cache/
 .venv/
 build/
+.coverage
+htmlcov/
 .DS_Store
 .env
 *.key
@@ -23,3 +25,4 @@ wandb/
 *.pth
 *.onnx
 *.engine
+.vscode/

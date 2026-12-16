@@ -46,7 +46,15 @@ Giáo trình Computer Vision cho robot di động, xe tự hành và humanoid: t
 
 ## Trạng thái nội dung
 
-Mới dựng khung: toàn bộ bài học và lab còn ở trạng thái `khung` (chỉ có phạm vi trích từ giáo trình). Chưa có mã nền, test, lời giải tham khảo hay script môi trường. Bước tiếp theo: viết đầy đủ M01 làm mẫu.
+Đã viết đầy đủ: **M01** (5 bài học, 5 lab có mã nền, test, lời giải tham khảo; phần C++ cho LAB-01-01, 01-02, 01-05). M02–M15 còn là khung (chỉ có phạm vi trích từ giáo trình).
+
+Đã kiểm chứng:
+
+- Test Python: lời giải đạt, mã nền chưa đạt, trên Windows (Python 3.12) và WSL2 Ubuntu 24.04; coverage lời giải 100%.
+- Test C++: lời giải đạt trên WSL2 (GCC 13). **Chưa build được bằng MSVC.**
+- Các đoạn mã Python trong bài học đã chạy.
+
+Chưa chạy: `env/linux/bootstrap.sh` (cần sudo; mới kiểm cú pháp), đoạn C++ Ceres và Sophus minh họa trong bài 1.2, 1.5. Notebook minh họa và phần vẽ hình trong lab do người học tự làm.
 
 ## Quy ước
 

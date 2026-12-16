@@ -10,6 +10,15 @@ Phiên bản stack chuẩn nằm ở `CURRICULUM.md` mục 3.2: Ubuntu 24.04, RO
 
 Số đo latency/throughput trong WSL2 không đại diện cho máy thật; ghi rõ nền đo trong báo cáo.
 
-**Chưa có script dựng môi trường.** Sẽ thêm `env/windows/` và `env/linux/` cùng lúc với nội dung M01.
+## Dựng môi trường (M01)
+
+| Nền | Lệnh (từ thư mục gốc repo) |
+|---|---|
+| Windows | `powershell -ExecutionPolicy Bypass -File env\windows\setup.ps1` |
+| Ubuntu 24.04 / WSL2 | `bash env/linux/bootstrap.sh` |
+
+Thư viện Python: [requirements-m01.txt](requirements-m01.txt). Kiểm tra: `python tools/check_labs.py`.
+
+Phần C++ nên build trên Ubuntu/WSL2 (đã kiểm chứng); trên Windows chưa kiểm chứng với MSVC. Nếu repo đã có `.venv` tạo từ Windows, trong WSL đặt `VENV=~/venvs/cv` trước khi chạy `bootstrap.sh`.
 
 Phần cứng theo phase: [hardware.md](hardware.md).
