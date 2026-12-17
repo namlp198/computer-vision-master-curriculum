@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="curriculum-export">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; img-src data: 'self' file:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 1.3 — Probability và Statistics</title>
+<style>
+body { font: 16px/1.6 "Segoe UI", system-ui, sans-serif; color: #1f2328; background: #fff;
+       max-width: 900px; margin: 0 auto; padding: 24px; overflow-wrap: break-word; }
+h1, h2, h3, h4 { line-height: 1.3; break-after: avoid; }
+h1, h2 { border-bottom: 1px solid #d1d9e0; padding-bottom: .3em; }
+a { color: #0969da; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; background: #f0f1f3;
+       border-radius: 4px; padding: .1em .3em; }
+pre { background: #f6f8fa; border-radius: 6px; padding: 12px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #d1d9e0; padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; }
+tr { break-inside: avoid; }
+blockquote { margin: 1em 0; padding: 0 1em; color: #59636e; border-left: 4px solid #d1d9e0; }
+img, svg { max-width: 100%; }
+ul.contains-task-list { list-style: none; padding-left: 1em; }
+@media print {
+  body { font-size: 10.5pt; max-width: none; padding: 0; }
+  pre { white-space: pre-wrap; }
+  table { font-size: 9.5pt; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre .hll { background-color: #ffffcc }
+pre { background: #f8f8f8; }
+pre .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre .err { border: 1px solid #F00 } /* Error */
+pre .k { color: #008000; font-weight: bold } /* Keyword */
+pre .o { color: #666 } /* Operator */
+pre .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre .cp { color: #9C6500 } /* Comment.Preproc */
+pre .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre .gd { color: #A00000 } /* Generic.Deleted */
+pre .ge { font-style: italic } /* Generic.Emph */
+pre .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre .gr { color: #E40000 } /* Generic.Error */
+pre .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre .gi { color: #008400 } /* Generic.Inserted */
+pre .go { color: #717171 } /* Generic.Output */
+pre .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre .gs { font-weight: bold } /* Generic.Strong */
+pre .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre .gt { color: #04D } /* Generic.Traceback */
+pre .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre .kp { color: #008000 } /* Keyword.Pseudo */
+pre .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre .kt { color: #B00040 } /* Keyword.Type */
+pre .m { color: #666 } /* Literal.Number */
+pre .s { color: #BA2121 } /* Literal.String */
+pre .na { color: #687822 } /* Name.Attribute */
+pre .nb { color: #008000 } /* Name.Builtin */
+pre .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre .no { color: #800 } /* Name.Constant */
+pre .nd { color: #A2F } /* Name.Decorator */
+pre .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre .nf { color: #00F } /* Name.Function */
+pre .nl { color: #767600 } /* Name.Label */
+pre .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre .nv { color: #19177C } /* Name.Variable */
+pre .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre .w { color: #BBB } /* Text.Whitespace */
+pre .mb { color: #666 } /* Literal.Number.Bin */
+pre .mf { color: #666 } /* Literal.Number.Float */
+pre .mh { color: #666 } /* Literal.Number.Hex */
+pre .mi { color: #666 } /* Literal.Number.Integer */
+pre .mo { color: #666 } /* Literal.Number.Oct */
+pre .sa { color: #BA2121 } /* Literal.String.Affix */
+pre .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre .sc { color: #BA2121 } /* Literal.String.Char */
+pre .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre .s2 { color: #BA2121 } /* Literal.String.Double */
+pre .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre .sx { color: #008000 } /* Literal.String.Other */
+pre .sr { color: #A45A77 } /* Literal.String.Regex */
+pre .s1 { color: #BA2121 } /* Literal.String.Single */
+pre .ss { color: #19177C } /* Literal.String.Symbol */
+pre .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre .fm { color: #00F } /* Name.Function.Magic */
+pre .vc { color: #19177C } /* Name.Variable.Class */
+pre .vg { color: #19177C } /* Name.Variable.Global */
+pre .vi { color: #19177C } /* Name.Variable.Instance */
+pre .vm { color: #19177C } /* Name.Variable.Magic */
+pre .il { color: #666 } /* Literal.Number.Integer.Long */</style>
+</head>
+<body>
+<h1 id="bài-13--probability-và-statistics">Bài 1.3 — Probability và Statistics</h1>
+<blockquote>
+<p><strong>Module:</strong> M01 · <strong>Trạng thái:</strong> đã viết
+<strong>Tham chiếu giáo trình:</strong> <a href="../../../CURRICULUM.md">CURRICULUM.md</a>, mục 1.3</p>
+</blockquote>
+<h2 id="1-phát-biểu-vấn-đề">1. Phát biểu vấn đề</h2>
+<p>Cảm biến không cho giá trị đúng mà cho một phân phối quanh giá trị đúng. Muốn hợp nhất cảm biến, loại đo sai hoặc báo cáo độ tin cậy, phải mô tả được độ bất định. Kalman filter dạy ở §8.1; bài này chuẩn bị nền.</p>
+<h2 id="2-mục-tiêu-học-tập">2. Mục tiêu học tập</h2>
+<ul>
+<li>Đọc ma trận hiệp phương sai và hình dung ellipse bất định.</li>
+<li>Phân biệt MLE và MAP; thấy least-squares là MLE dưới nhiễu Gauss.</li>
+<li>Lan truyền bất định bằng tuyến tính hóa và Monte Carlo.</li>
+<li>Gating bằng khoảng cách Mahalanobis và ngưỡng chi-square.</li>
+</ul>
+<h2 id="3-kiến-thức-tiên-quyết">3. Kiến thức tiên quyết</h2>
+<p>Bài 1.1; xác suất cơ bản.</p>
+<h2 id="4-lý-thuyết-và-trực-giác">4. Lý thuyết và trực giác</h2>
+<p><strong>Mean, variance, covariance.</strong> <code>Σ = E[(x−μ)(x−μ)ᵀ]</code>: đường chéo là phương sai, ngoài đường chéo là mức biến đổi cùng nhau. Correlation <code>ρ = Σ_xy/(σ_x σ_y)</code> nằm trong [−1, 1]; bằng 0 chưa chắc độc lập.</p>
+<p><strong>Gaussian nhiều chiều.</strong> <code>N(μ, Σ)</code> có đường đồng mức là ellipse; trục theo eigenvector của Σ, nửa trục tỉ lệ <code>√λ</code>.</p>
+<p><strong>Bayes.</strong> <code>p(x|z) ∝ p(z|x) p(x)</code>: posterior = likelihood × prior. Ví dụ base rate: detector có recall 99% và false positive 1%, vật xuất hiện trong 0.1% khung hình; khi detector báo có, xác suất có thật chỉ khoảng 9%.</p>
+<p><strong>MLE và MAP.</strong> MLE chọn x làm <code>p(z|x)</code> lớn nhất; MAP thêm prior. Với <code>z_i = h_i(x) + e_i</code>, <code>e_i ~ N(0, Σ_i)</code>, lấy log âm được <code>Σ eᵢᵀ Σᵢ⁻¹ eᵢ</code>: <strong>least-squares có trọng số là MLE</strong>. Prior Gauss thêm một số hạng, chính là regularization.</p>
+<p><strong>Mô hình nhiễu.</strong> Shot noise của sensor theo Poisson (phương sai tỉ lệ tín hiệu), read noise xấp xỉ Gauss (§3.1). Depth stereo có σ_Z tăng theo Z² (§7.2). Giả định nhiễu hằng và độc lập thường sai.</p>
+<p><strong>Lan truyền bất định.</strong> <code>y = f(x)</code>, <code>x ~ N(μ, Σ)</code>: tuyến tính hóa cho <code>Σ_y ≈ J Σ Jᵀ</code>. Tốt khi f gần tuyến tính trong vùng vài σ; kiểm chứng bằng Monte Carlo.</p>
+<p><strong>Mahalanobis và chi-square.</strong> <code>d² = (z−μ)ᵀ Σ⁻¹ (z−μ)</code> đo khoảng cách theo đơn vị độ lệch chuẩn. Nếu nhiễu đúng Gauss, <code>d²</code> theo chi-square với bậc tự do bằng số chiều:</p>
+<table>
+<thead>
+<tr>
+<th>Bậc tự do</th>
+<th style="text-align:right">1</th>
+<th style="text-align:right">2</th>
+<th style="text-align:right">3</th>
+<th style="text-align:right">6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ngưỡng 95%</td>
+<td style="text-align:right">3.84</td>
+<td style="text-align:right">5.99</td>
+<td style="text-align:right">7.81</td>
+<td style="text-align:right">12.59</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-cài-đặt-python--c">5. Cài đặt (Python / C++)</h2>
+<p>Bất định của điểm đo bằng range và bearing:</p>
+<pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">mu</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="mi">30</span><span class="p">)])</span>           <span class="c1"># range (m), bearing (rad)</span>
+<span class="n">S</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">([</span><span class="mf">0.05</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">])</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">to_xy</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">p</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span> <span class="n">p</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">1</span><span class="p">])],</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="n">r</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">mu</span>
+<span class="n">J</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="o">-</span><span class="n">r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">b</span><span class="p">)],</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="n">r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">b</span><span class="p">)]])</span>
+<span class="n">S_lin</span> <span class="o">=</span> <span class="n">J</span> <span class="o">@</span> <span class="n">S</span> <span class="o">@</span> <span class="n">J</span><span class="o">.</span><span class="n">T</span>
+
+<span class="n">samples</span> <span class="o">=</span> <span class="n">to_xy</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">multivariate_normal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="mi">100_000</span><span class="p">))</span>
+<span class="n">S_mc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cov</span><span class="p">(</span><span class="n">samples</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">S_lin</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">S_mc</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+
+<span class="n">d</span> <span class="o">=</span> <span class="n">samples</span> <span class="o">-</span> <span class="n">samples</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">d2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"ij,jk,ik-&gt;i"</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">S_mc</span><span class="p">),</span> <span class="n">d</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"tỉ lệ trong cổng 95%:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">d2</span> <span class="o">&lt;</span> <span class="mf">5.99</span><span class="p">))</span>
+</code></pre>
+<h2 id="6-thí-nghiệm-và-đo-lường">6. Thí nghiệm và đo lường</h2>
+<ol>
+<li>Tăng σ bearing lên 20° và so <code>S_lin</code> với <code>S_mc</code>; vẽ scatter và giải thích hình &quot;quả chuối&quot;.</li>
+<li>Trong <a href="../labs/LAB-01-03.html">LAB-01-03</a>, so σ tham số suy từ <code>s²(JᵀJ)⁻¹</code> với độ tản qua 100 lần sinh dữ liệu.</li>
+</ol>
+<h2 id="7-chế-độ-lỗi-và-cách-gỡ-lỗi">7. Chế độ lỗi và cách gỡ lỗi</h2>
+<table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Nguyên nhân</th>
+<th>Kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filter/optimizer quá tự tin</td>
+<td>Σ đặt quá nhỏ, bỏ qua tương quan</td>
+<td>Phân bố d² so với chi-square</td>
+</tr>
+<tr>
+<td>Gating loại gần hết đo</td>
+<td>Σ nhỏ hoặc có bias</td>
+<td>Vẽ residual theo thời gian</td>
+</tr>
+<tr>
+<td>Σ không nghịch đảo được</td>
+<td>Một chiều không có thông tin</td>
+<td>Xem eigenvalue</td>
+</tr>
+<tr>
+<td>Trung bình góc ra sai</td>
+<td>Góc bị quấn ở ±π</td>
+<td>Trung bình trên vector đơn vị hoặc trên manifold</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-liên-hệ-hệ-thống-robot">8. Liên hệ hệ thống robot</h2>
+<p>Data association khi tracking (§5.4), kiểm tra NEES/NIS của EKF (§8.1) và covariance công bố cho navigation (§9.2) đều dựa trên các công cụ này.</p>
+<h2 id="9-tóm-tắt-và-câu-hỏi-kiểm-tra">9. Tóm tắt và câu hỏi kiểm tra</h2>
+<ol>
+<li>Vì sao least-squares là MLE dưới nhiễu Gauss? Trọng số là gì?</li>
+<li>Khi nào <code>J Σ Jᵀ</code> không còn tin được?</li>
+<li><code>d² = 7</code> với đo 2 chiều: nhận hay loại ở mức 95%?</li>
+</ol>
+<h2 id="10-đọc-thêm">10. Đọc thêm</h2>
+<ul>
+<li>Thrun, Burgard, Fox – <em>Probabilistic Robotics</em>, chương 2–3.</li>
+<li>T. Barfoot – <em>State Estimation for Robotics</em>, chương 2.</li>
+</ul>
+
+</body>
+</html>
